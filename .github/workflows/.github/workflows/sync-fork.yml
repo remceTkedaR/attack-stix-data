@@ -1,0 +1,21 @@
+name: Auto Sync Fork
+
+on:
+  schedule:
+    - cron: '0 4 * * *' # Uruchamia się codziennie o 04:00 UTC
+  workflow_dispatch:    # Pozwala też kliknąć "Run workflow" ręcznie w dowolnej chwili
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync upstream changes
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.1
+        with:
+          target_sync_branch: main
+          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
+          upstream_sync_branch: main
+          upstream_sync_repo: OWNER/REPOZYTORIUM # <-- ZMIEŃ TO (np. mitre-attack/attack-stix-data)
